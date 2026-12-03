@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Student Management System</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+          integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+          crossorigin="anonymous">
+</head>
+
+<body>
+
+<nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+    <a class="navbar-brand" href="#">Student Management System</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/students}">Student Management</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+<br><br>
+
+    <div class = "container">
+        <div class = "row">
+            <div class = "col-lg-6 col-md-6 col-sm-6 container justify-content-center cord">
+            <h1 class = "text-centre"> Create New Student </h1>
+                <div class = "card-body">
+                    <from th:action = "@{/students}" th:object = "${student} " method="POST">
+                        <div class = "from-group">
+                            <label> Student First Name </label>
+                            <input
+                                type = "text"
+                                name = "firstName"
+                                th:field = "*{firstName}"
+                                class = "from-control"
+                                placeholder = "Enter Student First Name"/>
+                        </div>
+                        <div class = "from-group">
+                            <label> Student Last Name </label>
+                            <input
+                                    type = "text"
+                                    name = "lastName"
+                                    th:field = "*{lastName}"
+                                    class = "from-control"
+                                    placeholder = "Enter Student Last Name"/>
+                        </div>
+                        <div class = "from-group">
+                            <label> Student Email </label>
+                            <input
+                                    type = "text"
+                                    name = "email"
+                                    th:field = "*{email}"
+                                    class = "from-control"
+                                    placeholder = "Enter Student Email "/>
+                        </div>
+                        <div class = "box-footer">
+                            <button type = "submit" class = "btn btn-primary">
+                                Submit
+                            </button>
+                        </div>
+                    </from>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
